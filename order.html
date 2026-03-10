@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - Jemie's Kitchen</title>
+    <link rel="stylesheet" href="styleorder.css">
+    <link rel="stylesheet" href="admin.html">
+</head>
+<body>
+    <header class="header">
+     <!-- <img src="logo.jpg" class="logo" width="150px" alt="JEMIE'S KITCHEN LOGO">
+      -->  
+        <h1>JEMIE'S KITCHEN</h1>
+        <p><i>Your favourite food at its best!!!!!</i></p>
+    </header>
+
+    <main>
+        <h1>Place Your Order</h1>
+
+        <form action="order.php" method="POST" class="order-form">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+        
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+        
+            <label for="food">Food:</label>
+            <select id="food" name="food" required>
+                <option value="Quick Bite" data-price="45">Quick Bite</option>
+                <option value="Breeze Box" data-price="50">Breeze Box</option>
+                <option value="The Mix Up" data-price="55">The Mix Up</option>
+                <option value="Lazy Sunday" data-price="60">Lazy Sunday</option>
+                <option value="Campus Combo" data-price="90">Campus Combo</option>
+            </select>
+        
+            <label for="price">Price (per food):</label>
+            <input type="number" id="price" name="price" readonly>
+        
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+        
+            <label for="total_price">Total Price:</label>
+            <input type="number" id="total_price" name="total_price" readonly>
+
+            <label for="address">Delivery Address:</label>
+            <textarea id="address" placeholder="Enter Your Location" name="address" required></textarea>
+
+            <label for="day">Day of Delivery:</label>
+            <select id="day" name="day" required>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+            </select>
+        
+            <label for="payment">Payment Method:</label>
+            <select id="payment" name="payment" required>
+                <option value="cash_on_delivery">Cash on Delivery</option>
+                <option value="mobile_money">Mobile Money</option>
+            </select>
+        
+            <button type="submit" class="btn">Place Order</button>
+        </form>
+        
+    </main>
+   
+    <script>
+        // Function to get URL parameters
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Set the food and price from URL parameters
+        document.addEventListener('DOMContentLoaded', function() {
+            const food = getQueryParam('food');
+            const price = getQueryParam('price');
+            const foodSelect = document.getElementById('food');
+            const priceInput = document.getElementById('price');
+
+            if (food && price) {
+                const options = foodSelect.options;
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].value === food) {
+                        foodSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                priceInput.value = price;
+                updateTotalPrice();
+            }
+
+            foodSelect.addEventListener('change', function() {
+                const selectedOption = foodSelect.options[foodSelect.selectedIndex];
+                const newPrice = selectedOption.getAttribute('data-price');
+                priceInput.value = newPrice;
+                updateTotalPrice();
+            });
+        });
+
+        function updateTotalPrice() {
+            const price = parseFloat(document.getElementById('price').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const totalPrice = price * quantity;
+            document.getElementById('total_price').value = totalPrice;
+        }
+
+        document.getElementById('quantity').addEventListener('input', updateTotalPrice);
+
+        // Handle form submission
+        document.querySelector('.order-form').addEventListener('submit', function(event) {
+            const paymentMethod = document.getElementById('payment').value;
+            const totalPrice = document.getElementById('total_price').value;
+
+            if (paymentMethod === 'mobile_money') {
+                event.preventDefault();
+                const phone = document.getElementById('phone').value;
+
+                // Redirect to paystack.html with parameters
+                window.location.href = `paystack.html?phone=${encodeURIComponent(phone)}&amount=${encodeURIComponent(totalPrice)}`;
+            }
+        });
+    </script>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-social">
+            <div class="socialicons">
+                <a href="#"><i class='fab fa-instagram'></i></a> 
+                <a href="http://wa.me/+233533009563"><i class='fab fa-whatsapp'></i></a>
+            </div>
+        </div>
+        <p>Contact: (+233) 0533009563</p>
+        <a href="termsandconditions.html">Terms and Privacy Policy</a>
+        <p>&copy; 2024 Jemie's Kitchen. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

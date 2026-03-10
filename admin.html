@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Jemie's Kitchen</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Admin Page - Orders</h1>
+    </header>
+
+    <main>
+        <h2>Ordered Foods</h2>
+        <table border="1" width="100%">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Phone Number</th>
+                    <th>Food</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Delivery Address</th>
+                    <th>Day of Delivery</th>
+                    <th>Payment Method</th>
+                    <th>Order Date</th>
+                </tr>
+            </thead>
+            <tbody id="orders-table-body">
+                <!-- Orders will be populated here -->
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        // Fetch orders from the JSON file
+        fetch('orders.json')
+            .then(response => response.json())
+            .then(orders => {
+                const ordersTableBody = document.getElementById('orders-table-body');
+                orders.forEach(order => {
+                    const row = `
+                        <tr>
+                            <td>${order.id}</td>
+                            <td>${order.name}</td>
+                            <td>${order.phone}</td>
+                            <td>${order.food}</td>
+                            <td>${order.price}</td>
+                            <td>${order.quantity}</td>
+                            <td>${order.total_price}</td>
+                            <td>${order.address}</td>
+                            <td>${order.day}</td>
+                            <td>${order.payment}</td>
+                            <td>${order.date}</td>
+                        </tr>
+                    `;
+                    ordersTableBody.innerHTML += row;
+                });
+            })
+            .catch(error => console.error('Error fetching orders:', error));
+    </script>
+
+    <footer>
+        <p>&copy; 2024 Jemie's Kitchen. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

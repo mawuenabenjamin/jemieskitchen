@@ -1,0 +1,124 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-image: url(baxkground.jpg);
+    background-size: cover;
+    
+}
+
+.header {
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color:#df9696;
+    padding: 10px;
+    transition: top 0.3s;
+    height: 100px ;
+   
+
+}
+
+.header .logo {
+    max-height: 150px; 
+    width:180px; 
+    margin-right: 10px;
+    border-radius: 20px;
+}
+
+.header h1 {
+    font-size: 25px;
+    text-align: left;
+    font-family: 'Trebuchet MS';
+    color: #000000;
+  
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: white;
+    margin: 20px 0;
+}
+
+
+.foods {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 20px; 
+    padding: 20px;
+   
+}
+
+.food {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    text-align: center;
+    width: 250px;
+    
+}
+
+.food img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.food p {
+    font-size: 16px;
+    color: #333;
+    margin: 10px 0;
+    color: white;
+}
+
+ .btn {
+    background-color:#FF0000;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color:rgb(192, 107, 28) ;
+}
+
+.socialicons a{
+    text-decoration: none;
+    margin:10px;
+    border-radius: 35%;
+    background-color: rgb(255, 255, 255);
+    padding: 7px;
+ 
+ }
+
+footer{
+    text-align: center;
+    padding: 20px;
+    background-color: #000000;
+    color: #fff;
+    position: absolute;
+    width: 100%;
+   
+}

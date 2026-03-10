@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register / Sign In</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Basic styling for the page and forms */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+
+        .form-container {
+            max-width: 500px;
+            width: 100%;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-main {
+            margin-bottom: 20px;
+        }
+
+        .input {
+            margin-bottom: 10px;
+        }
+
+        .input input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div id="registerForm">
+            <h1 class="form-title">REGISTER</h1>
+            <form id="register" method="post" action="connect.php">
+                <div class="input-main">
+                    <div class="input">
+                        <input type="text" id="name" placeholder="Enter Full Name" name="name" required>
+                    </div>
+                    <div class="input">
+                        <input type="tel" id="phoneNumber" placeholder="Phone Number" name="phoneNumber" required>
+                    </div>
+                    <div class="input">
+                        <input type="email" id="email" placeholder="Enter Email" name="email" required>
+                    </div>
+                    <div class="input">
+                        <input type="password" id="password" placeholder="Enter Password" name="password" required>
+                    </div>
+                    <div class="input">
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" name="confirmPassword" required>
+                    </div>
+                </div>
+                <p><input type="submit" class="btn" value="Sign Up"></p>
+                <p class="toggle-link"><a href="#" onclick="toggleForm('signIn')">Already have an account? Sign In</a></p>
+            </form>
+        </div>
+        
+        <div id="signInForm" style="display: none;">
+            <h1 class="form-title">SIGN IN</h1>
+            <form id="signIn" method="post" action="signin.php">
+                <div class="input-main">
+                    <div class="input">
+                        <input type="email" id="signInEmail" placeholder="Enter Email" name="email" required>
+                    </div>
+                    <div class="input">
+                        <input type="password" id="signInPassword" placeholder="Enter Password" name="password" required>
+                    </div>
+                </div>
+                <p><input type="submit" class="btn" value="Log In"></p>
+                <p class="toggle-link"><a href="#" onclick="toggleForm('register')">Don't have an account? Register</a></p>
+                <p class="forget-password"><a href="forgetpassword.html">Forgot Password</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm(formId) {
+            if (formId === 'register') {
+                document.getElementById('registerForm').style.display = 'block';
+                document.getElementById('signInForm').style.display = 'none';
+            } else {
+                document.getElementById('registerForm').style.display = 'none';
+                document.getElementById('signInForm').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
